@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><base target="_top"><meta charset="utf-8"/>
+<!--
+  <script type="text/javascript">
+  </script>
+-->
+	<style>
+	:root{--larg:100vw; --alt:100vh; --llb:150px;}
+/*
+seletor[atributo="valor"]
+:checked
+:is()
+:not()
+:has()
+		body *{margin:10px;}
+*/
+		body{margin:0;}
+		input[name="menu"], input[name="submenu"]{display:none;}
+
+		#div_tudo{background-color:yellow; border:1px solid; position:relative; width:99.5vw; height:99.5vh;}
+		
+		#div_tudo ~ *{display:none;}
+
+		.lbmenu{background-color:silver; border:1px solid; display:inline-block; width:12.5%;}
+		
+		.qdform{background-color:cyan; border:1px solid; position:absolute; height:90%; width:87.5%; top:10px;left:12.5%; display:none;}
+
+input[name="menu"]:checked ~ div{display:block;}
+input[name="submenu"]:checked ~ .formativo{display:inline-block; background-color:pink;}
+		.menuitem{background-color:cyan; border:1px solid;}
+		.meio{display:none;}
+/*
+		.menuitem ~ div{display:none;}
+*/
+		.titmod{font-size:17px; font-family:verdana; text-align:center; width:auto; margin:auto;}
+		.menusubitens{background-color:yellow; border:1px solid;}
+		.menusubitens label{background-color:lime; border:1px solid;}
+
+	</style>
+  </head>
+  <body>
+
+    <div id="div_tudo">div_tudo<br>
+			<label for="menu1" id="menux1" class="menuitem"><!-- MENU 1 *********************************************************** -->
+				<input type="checkbox" id="menu1" name="menu" />Cadastro de Alunos:</p>
+				<div class="meio">
+					<input type="radio" id="r1" name="submenu" />
+					<label for="r1" id="lbmmenu1" class="lbmenu formativo">Ficha de Matrícula</label>
+					<div id="qdf1" class="qdform formativo">qdform<h1>TELA 1</h1></div>
+				</div>
+				<div class="meio">
+					<input type="radio" id="r2" name="submenu" />
+					<label for="r2" id="lbmenu" class="lbmenu formativo">Anamnese</label>
+					<div id="qdf2" class="qdform formativo"><h1>TELA 2</h1></div>
+				</div>
+				<div class="meio">
+					<input type="radio" id="r3" name="submenu" />
+					<label for="r3" id="lbmenu3" class="lbmenu formativo">ANANF</label>
+					<div id="qdf3" class="qdform formativo"><h1>TELA 3</h1></div>
+				</div>
+				<div class="meio">
+					<input type="radio" id="r4" name="submenu" />
+					<label for="r4" id="lbmenu4" class="lbmenu formativo">CALC-MAT</label>
+					<div id="qdf4" class="qdform formativo"><h1>TELA 4</h1></div>
+				</div>
+			</label>
+			<hr/>
+			<label for="menu2" id="menux2" class="menuitem"><!-- MENU 2 *********************************************************** -->
+				<input type="checkbox" id="menu2" name="menu" />Histórico Escolar:</p>
+				<div class="menusubitens">
+					<label for="rphel" id="lbphel">P.H.E.L.</label><br/>
+					<label for="modbuscanota" id="lbbuscanota">Busca-Nota</label><br/>
+					<label for="moddisc" id="lbdisc">Disciplinas</label><br/>
+					<label for="modues" id="lbues">Unidades Escolares</label><br/>
+				</div>
+			</label>
+
+		</div>
+
+
+      <div id="divforms">
+        <div id="divnomes">
+          <div id="alunosform">
+            <table id="tabalu" class="tabforms">
+              <thead>
+                <tr>
+                  <th>Alunos:</th>
+                  <th colspan="3">
+                    <label><input type="radio" id="filt1" name="filtnome" value="filt1" class="" />Todos</label>
+                    <label><input type="radio" id="filt2" name="filtnome" value="filt2" class="" />Matrículas</label>
+                    <label><input type="radio" id="filt3" name="filtnome" value="filt3" class="" />Somente H.E.</label>
+                  </th>
+                </tr>
+                <tr><th id="alutit1"> Ref </th><th id="alutit2"> Nome </th><th id="alutit3"> Nascto. </th><th id="alutit4"> R.A. </th></tr>
+              </thead>
+              <tbody id="alunosformbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="titform">
+          Programa C.A.H.E.L. - 2026
+          <span id="referencia"> <span id="user">user</span> -- <span id="data">data</span> </span>
+                  <div id="conde" style="display:none;">
+                    <label id="prime" onclick="prime()" class="aicon"> <svg width="25" height="25"><use href="#icoimpr"></use></svg> </label><!-- IMPRESSORA - PRIME() -->
+                    <label id="salva" onclick="" class="aicon"> <svg width="25" height="25"><use href="#icodisq"></use></svg> </label><!-- DISQUETE -->
+                    <label for="modaviso" id="" class="aicon"> AVISO </label>
+                    <label class="lbbtn" onclick="popajuda()">'-?-'</label>
+                  </div>
+        </div>
+      </div><!-- FIM DIVFORMS -->
+
+
+    <!-- *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** MODAL *** -->
+  <template>
+    MODELO JS PARA O MODAL:
+    document.getElementById('modaviso').checked = true;
+    document.getElementById('aviso').textContent = 'Salvando Dados da Escola...';
+    document.getElementById('rodaviso').checked = true;
+                    CONTEUDO
+      document.getElementById('aviso').textContent = 'Dados Salvos!';
+      document.getElementById('okaviso').checked = true;
+  </template>
+    <!-- 1 *** SEM MODAL ************************************************** -->
+    <input type="radio" id="semmod" name="mod" />
+    <!-- 2 *** MOD TESTE ************************************************** -->
+    <input type="radio" id="modteste" name="mod" />
+    <div class="fundomod">
+      <div id="testemod" class="modal">
+        <label for="semmod" class="btnfecha"></label>
+        <div class="titmod">PENDÊNCIAS A DESPENDER</div>
+        <div>
+          <ul style="font-size:12px; font-family:Arial; font-weight:bold;">
+            <li>VER IMPRESSÃO DE PRIME;</li>
+            <li>PÔR DATALIST EM POPUP "NOMES";</li>
+            <li>CLASSIFICAR LISTA EM "NOMES";</li>
+            <li>EDITAR TEXTO EM NOTAS;</li>
+            <li>REL. ANAMNESE;</li>
+            <li>REL. ANANF;</li>
+            <li>NOTAS BIMESTRAIS;</li>
+            <li>TEMPLATES - RELS;</li>
+            <li>MODAL "CALC-MAT";</li>
+            <li style="color:red">OBSERVAÇÕES EDITÁVEIS;</li>
+            <li>IMPRESSÃO DE DOCS EM BRANCO;</li>
+            <li>POPUP COM "DIALOG";</li>
+            <li style="color:red">HISTÓRICO - EJA;</li>
+            <li>;</li>
+            <li>INTEGRAR DELIL;</li>
+            <li>;</li>
+            <li>;</li>
+          </ul>
+        </div>
+        <div style="display:inline-block; width:25px; height:25px; border:0.1px solid; margin:auto;">25</div>
+        <div style="display:inline-block; width:50px; height:50px; border:0.1px solid; margin:auto;">50</div>
+        <div style="display:inline-block; width:75px; height:75px; border:0.1px solid; margin:auto;">75</div>
+        <div style="display:inline-block; width:100px; height:100px; border:0.1px solid; margin:auto;">100</div>
+      </div>
+    </div>
+    <!-- 3 *** CONFIG ************************************************** -->
+    <input type="radio" id="modconf" name="mod" />
+    <div class="fundomod">
+      <div id="configmod" class="modal" style="width:100%;">
+        <label for="semmod" class="btnfecha"></label>
+        <div class="titmod">Configurações</div>
+        </p>
+        <div id="config" class="" style="width:100%; height:100%;"><?!= HtmlService.createHtmlOutputFromFile('config').getContent(); ?></div>
+        <br/>
+      </div>
+    </div>
+    <!-- 4 *** MOD AVISO *** (popup simples, sem título, apenas mensagem, botão OK ************************ -->
+    <input type="radio" id="modaviso" name="mod" />
+    <div class="fundomod">
+      <div id="avisomod" class="modal">
+        <div id="aviso" class="titmod">XXXXXXXXXXXXXXXX</div>
+        </p>
+        <input type="radio" id="rodaviso" name="raviso" />
+          <label for="semmod" class="raviso">
+            <svg width="50" height="50" viewBox="0 0 50 50">
+              <style>.roda {transform-origin: 25px 25px; animation: girar 1s linear infinite;} @keyframes girar {from { transform: rotate(0deg); } to { transform: rotate(360deg); } }</style>
+              <circle class="roda" cx="25" cy="25" r="20" stroke="gray" fill="none" stroke-width="4" stroke-dasharray="31.4 62.8" stroke-linecap="round"/>
+            </svg>
+          </label>
+        <input type="radio" id="okaviso" name="raviso" />
+          <label for="semmod" class="lbbtn raviso" style=""> OK </label>
+      </div>
+    </div>
+    <!-- 5 *** BUSCA-NOTA ************************************************** -->
+    <input type="radio" id="modbuscanota" name="mod" />
+    <div class="fundomod">
+      <div id="buscanotamod" class="modal">
+        <label for="semmod" class="btnfecha"></label>
+        <div class="titmod">Busca-Nota</div>
+        </p>
+        <table id="tabocor" class="">
+          <thead>
+            <tr><th colspan="4">
+              <div class="titcamp">Buscar matrículas deste RA: <input class="cxtxt" type="text" id="rabusca" value="" size="13" /> 
+              <label class="lbbtn" onclick="puxara()">BUSCAR</label></div>
+            </th></tr>
+            <tr><th>Opção</th><th>Ano Letivo . . . . . Ano/Turma</th><th>Sit/Freq</th><th>Notas</th></tr>
+          </thead>
+          <tbody id="tabocorbody">
+            <tr><td>Opção</td><td>Ano Letivo . . . . . Ano/Turma</td><td>Sit/Freq</td><td>Notas</td></tr>
+            <tr><td>Opção</td><td>Ano Letivo . . . . . Ano/Turma</td><td>Sit/Freq</td><td>Notas</td></tr>
+            <tr><td>Opção</td><td>Ano Letivo . . . . . Ano/Turma</td><td>Sit/Freq</td><td>Notas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- 6 *** DISCIPLINAS ***************************************************** -->
+    <input type="radio" id="moddisc" name="mod" />
+    <div class="fundomod">
+      <div id="discmod" class="modal">
+        <label for="semmod" class="btnfecha"></label>
+        <div class="titmod">Disciplinas</div>
+        <label class="lbbtn" onclick="novadisc()">ADICIONAR</label>
+        <label class="lbbtn" onclick="gravdisc()">GRAVAR</label>
+        <table>
+          <thead> <tr><th>Cód.</th><th>Disciplina</th><th>Sigla</th><th>Tipo</th></tr> </thead>
+          <tbody id="discformbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- 7 *** ESCOLAS ***************************************************** -->
+    <input type="radio" id="modues" name="mod" />
+    <div class="fundomod">
+      <div id="uesmod" class="modal">
+        <label for="semmod" class="btnfecha"></label>
+        <div class="titmod">Unidades Escolares</div>
+        <label class="lbbtn" onclick="novaue()">ADICIONAR</label>
+        <label class="lbbtn" onclick="gravues()">GRAVAR</label>
+        <table>
+          <thead> <tr><th id="uetit1">Cód</th><th id="uetit2">Nome</th><th id="uetit3">CIE</th><th id="uetit4">Cidade</th><th id="uetit5">UF</th></tr> </thead>
+          <tbody id="uesformbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- 8 *** VER PLANILHA ***************************************************** -->
+    <input type="radio" id="modplan" name="mod" />
+    <div class="fundomod">
+      <div id="verplan" class="modal" style="width:95%; height:90%;">
+        <label for="semmod" class="btnfecha"></label>
+        <div id="divexibe" style="display:flex; height:100%;">
+          <iframe id="visu" src="" style="border:none; width=100%; flex-grow:1; zoom:0.9;"></iframe>
+        </div>
+      </div>
+    </div>
+    <!-- 9 *** CALCMAT ***************************************************** INPUT ~ DIVFUNDO > DIVMODAL > [FECHA_X ~ TIT ~ CONTEUDO ~ FECHA_OK] -->
+    <input type="radio" id="modcalcmat" name="mod" />
+    <div class="fundomod">
+      <div id="calcmatmod" class="modal">
+        <label for="semmod" class="btnfecha"></label>
+        <div class="titmod">CALC-MAT</div>
+          <table>
+            <tr>
+              <td>ABAIXO</td><td>01/04/2026</td><td>31/03/2100</td><td>ABAIXO</td>
+            </tr>
+            <tr>
+              <td>0 a 1 ano</td><td></td><td></td><td>Berçário I</td>
+            </tr>
+            <tr>
+              <td>1 a 2 anos</td><td></td><td></td><td>Berçário II</td>
+            </tr>
+            <tr>
+              <td>2 a 3 anos</td><td></td><td></td><td>Maternal I</td>
+            </tr>
+            <tr>
+              <td>3 a 4 anos</td><td></td><td></td><td>Maternal II</td>
+            </tr>
+            <tr>
+              <td>4 a 5 anos</td><td></td><td></td><td>Pré I</td>
+            </tr>
+            <tr>
+              <td>5 a 6 anos</td><td></td><td></td><td>Pré II</td>
+            </tr>
+            <tr>
+              <td>6 anos</td><td></td><td></td><td>1º ano</td>
+            </tr>
+            <tr>
+              <td>7 anos</td><td></td><td></td><td>2º ano</td>
+            </tr>
+            <tr>
+              <td>8 anos</td><td></td><td></td><td>3º ano</td>
+            </tr>
+            <tr>
+              <td>9 anos</td><td></td><td></td><td>4º ano</td>
+            </tr>
+            <tr>
+              <td>10 anos</td><td></td><td></td><td>5º ano</td>
+            </tr>
+            <tr>
+              <td>ACIMA</td><td>01/04/1900</td><td>31/03/2015</td><td>ACIMA</td>
+            </tr>
+          </table>
+      </div>
+			<template>
+	01/04/2025	31/03/2026	
+	01/04/2024	31/03/2025	
+	01/04/2023	31/03/2024	
+	01/04/2022	31/03/2023	
+	01/04/2021	31/03/2022	
+	01/04/2020	31/03/2021	
+	01/04/2019	31/03/2020	
+	01/04/2018	31/03/2019	
+	01/04/2017	31/03/2018	
+	01/04/2016	31/03/2017	
+	01/04/2015	31/03/2016	
+			</template>
+    </div>
+    <!-- N *** PADRÃO ***************************************************** INPUT ~ DIVFUNDO > DIVMODAL > [FECHA_X ~ TIT ~ CONTEUDO ~ FECHA_OK] -->
+    <input type="radio" id="modPADRAO" name="mod" />
+    <div class="fundomod">
+      <div id="padraoMOD" class="modal">
+        <label for="semmod" class="btnfecha"></label>
+        <div class="titmod">AVISO!</div>
+        <div id="divPADRAO"></div>
+        <label for="semmod" class="lbbtn"> OK </label>
+      </div>
+    </div>
+
+<!-- FIM MODAL ************************************************* -->
+  </body>
+</html>
